@@ -7,25 +7,32 @@
   <a href="README.es.md">Español</a>
 </p>
 
-# antiX Touch — Touch-First Linux Live ISO for Intel Bay Trail Tablets
+# antiX Touch — Unofficial Touch-First Live ISO *(bq Edison 3 Mini Edition)*
 
+[![Unofficial](https://img.shields.io/badge/Unofficial%20Live%20ISO-Community%20Derivative-dc2626?style=flat-square)](#important-hardware-notice)
 [![Base Distro](https://img.shields.io/badge/Base-antiX%2026.1%20(Debian%2013%20Trixie)-0284c7?style=flat-square)](#update-architecture)
-[![Target](https://img.shields.io/badge/Verified%20Device-bq%20Edison%203%20Mini%20(x86__64)-22c55e?style=flat-square)](#verified-hardware-matrix)
+[![Device Specific](https://img.shields.io/badge/Specific%20Build-bq%20Edison%203%20Mini%20Only-22c55e?style=flat-square)](#verified-hardware-matrix-bq-edison-3-mini)
 [![Companion Repo](https://img.shields.io/badge/Post--Install%20Scripts-bq--edison--3--mini--linux-8b5cf6?style=flat-square)](https://github.com/christiancabrero/bq-edison-3-mini-linux)
 [![Release](https://img.shields.io/badge/Live%20ISO-v26.1.1%20Download-0ea5e9?style=flat-square)](https://github.com/christiancabrero/antix-touch/releases)
 [![License: MIT](https://img.shields.io/badge/Build%20%26%20Scripts-MIT-64748b?style=flat-square)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/Collaborations-PRs%20Welcome%20(Reviewed)-f59e0b?style=flat-square)](CONTRIBUTING.md)
 
-> **antiX Touch** is an unofficial, community-built, touch-first **Linux Live ISO** variant based on **antiX Linux 26.1 (Debian 13 Trixie, Linux 6.6.x + IceWM)**, engineered to revive lightweight Intel Atom Bay Trail x86_64 tablets (1 GB RAM / 16 GB eMMC) — starting with the **bq Edison 3 Mini** — with **100% working hardware out of the box**: Goodix touchscreen, 4-way auto-rotation + rotation lock, Bluetooth + automatic A2DP audio routing, **BOTH Front 2 MP (`OV2680`) and Rear 5 MP (`OV5648`) MIPI cameras**, custom touch Camera App, floating touch keyboard, native `800×1280` GRUB & `antiX LINUX TOUCH` boot splash, and official upstream OS updates.
->
-> Already running antiX or Debian on your tablet? Install the post-install suite directly via **[christiancabrero/bq-edison-3-mini-linux](https://github.com/christiancabrero/bq-edison-3-mini-linux)**.
+> **antiX Touch** is an **unofficial, community-built Linux Live `.iso` distribution** based on **antiX Linux 26.1 (Debian 13 Trixie, Linux 6.6.x + IceWM)**, specifically tailored for the **bq Edison 3 Mini** tablet (Intel Atom Z3735F Bay Trail, 64-bit UEFI, 1 GB RAM, 16 GB eMMC). It is **not** an official antiX Linux or Debian release.
+
+> [!WARNING]
+> **Important Hardware Notice (bq Edison 3 Mini Specific Edition):**
+> This Live `.iso` embeds hardware-specific scripts, ACPI SSDT tables, and custom Linux 6.6 kernel modules (`i2c-gpio` Goodix GT9271 override, AtomISP2400, `ov5648_edison.ko`, `rtk_hciattach`) built **specifically for the bq Edison 3 Mini**. **It has NOT been tested on any other device** — kernel modules, ACPI overrides, and hardware scripts may fail or cause errors on other hardware. Treat this release strictly as a **bq Edison 3 Mini-specific build**.
+
+Already running standard antiX or Debian on your bq Edison 3 Mini? Install the scripts directly via **[christiancabrero/bq-edison-3-mini-linux](https://github.com/christiancabrero/bq-edison-3-mini-linux)**.
 
 ---
 
-## Desktop & Interface Preview
+## Desktop & Orientation Preview
 
-![antiX Touch Desktop](docs/screenshots/desktop.png)
-*antiX Touch 26.1 native 1280×800 desktop on bq Edison 3 Mini — `EdisonTouch` IceWM theme, Neon Diamond orientation wallpaper, live Conky telemetry, Rotation Lock, Bluetooth (`ᛒ`/`•ᛒ•`), 4-arc Wi-Fi, and text-only battery `%`.*
+![antiX Touch Landscape Desktop](docs/screenshots/desktop.png)
+*Landscape mode (`1280×800`) on bq Edison 3 Mini — `EdisonTouch` IceWM theme, Neon Diamond orientation wallpaper, live Conky telemetry, Rotation Lock, Bluetooth (`ᛒ`/`•ᛒ•`), 4-arc Wi-Fi, and text-only battery `%`.*
+
+![antiX Touch Portrait Desktop](docs/screenshots/desktop-portrait.png)
+*Portrait mode (`800×1280`) after automatic gyroscope rotation — switches seamlessly to the portrait wallpaper while keeping desktop shortcuts, Conky top-right alignment, and touch gestures intact.*
 
 ---
 
@@ -83,6 +90,13 @@ antiX Touch **never forks or replaces official OS repositories**:
 
 ---
 
+## Roadmap / TO-DO
+
+- [ ] **Democratize antiX Touch to more x86_64 tablets & 2-in-1s:** Move from a bq Edison 3 Mini-specific build to a modular hardware-profile architecture supporting additional touch controllers (Goodix, Silead/GSLx680, FocalTech, Elan, Atmel, Wacom, I2C-HID), accelerometers, and Wi-Fi/BT chipsets without hardcoding device-specific ACPI tables.
+- [ ] **Supported Devices Compatibility Directory:** Create and maintain a structured list of community-verified compatible devices, each with its own hardware compatibility table, ACPI/driver profile, and known quirks.
+
+---
+
 ## Download Live ISO & Reassemble (Releases)
 
 Download `part01`, `part02`, and `SHA256SUMS.txt` from **[Releases](https://github.com/christiancabrero/antix-touch/releases)** (split into 2 parts to stay under GitHub Releases' 2 GiB per-file limit):
@@ -100,7 +114,7 @@ sudo dd if=antiX-Touch-26.1-Edison3Mini-x64.iso of=/dev/sdX bs=4M status=progres
 
 ## Collaborating & Contributing
 
-Community pull requests for new Bay Trail / Cherry Trail tablets, drivers, translations, and touch UX improvements are **welcome**! All PRs targeting `main` require review and approval from `@christiancabrero`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`.github/CODEOWNERS`](.github/CODEOWNERS).
+Community pull requests for new Bay Trail / Cherry Trail tablets, touch panel profiles, drivers, translations, and touch UX improvements are **welcome**! All PRs targeting `main` require review and approval from `@christiancabrero`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
 ---
 
