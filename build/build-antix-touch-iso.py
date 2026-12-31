@@ -91,7 +91,7 @@ if [ -x /usr/local/bin/rtk_hciattach ] && [ -c /dev/ttyS1 ] && [ -f /lib/firmwar
   if ! pgrep -x rtk_hciattach >/dev/null 2>&1; then
     nohup /usr/local/bin/rtk_hciattach -n -s 115200 /dev/ttyS1 rtk_h5 >/var/log/rtk_hciattach.log 2>&1 </dev/null &
   fi
-  (sleep 4 && service bluetooth start 2>/dev/null || /etc/init.d/bluetooth start 2>/dev/null || true) &
+  (sleep 4 && (service bluetooth start 2>/dev/null || /etc/init.d/bluetooth start 2>/dev/null || true); sleep 1; hciconfig hci0 up 2>/dev/null || true; bluetoothctl power on 2>/dev/null || true) &
 fi
 
 # 3. Configure user profile helper (applies to /home/demo AND /etc/skel)
