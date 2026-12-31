@@ -244,6 +244,7 @@ try:
         os.makedirs(p, exist_ok=True)
         return p
 
+    # AtomISP 6.6.139 kernel modules (GPL-2.0 Linux staging)
     mod_dir = mk("lib", "modules", "6.6.139-antix.1-amd64-smp", "extra", "atomisp")
     with tarfile.open(os.path.join(SCRATCH, "atomisp_kos.tar.gz"), "r:gz") as tf:
         for m in tf.getmembers():
@@ -253,6 +254,7 @@ try:
                     shutil.copyfileobj(src_f, dst_f)
                 os.chmod(dst, 0o644)
 
+    # Official redistributable firmware from linux-firmware.git
     fw_dir = mk("lib", "firmware")
     shutil.copy2(os.path.join(SCRATCH, "rom_cam", "shisp_2400b0_v21_mainline.bin"),
                  os.path.join(fw_dir, "shisp_2400b0_v21.bin"))
@@ -273,6 +275,7 @@ try:
     ):
         os.symlink(target, os.path.join(bt_fw_dir, link_name))
 
+    # Full license bundle inside live image
     lic_dir = mk("usr", "local", "share", "doc", "antix-touch", "LICENSES")
     shutil.copy2(os.path.join(REPO, "LICENSE"), os.path.join(lic_dir, "LICENSE-MIT.txt"))
     shutil.copy2(os.path.join(SCRATCH, "official_fw", "LICENSE.ivsc"), os.path.join(lic_dir, "LICENSE.ivsc"))
@@ -303,9 +306,9 @@ try:
     subprocess.check_call(["python3", os.path.join(REPO, "config", "icewm", "build-edison-touch-theme.py"), theme_dir])
 
     wp_dir = mk("usr", "local", "share", "wallpapers", "antix-touch")
-    for wp in ("antix-touch-landscape.jpg", "antix-touch-portrait.jpg"):
-        dst = os.path.join(wp_dir, wp)
-        shutil.copy2(os.path.join(REPO, "config", "wallpapers", wp), dst)
+    for wp_src in sorted(glob.glob(os.path.join(REPO, "config", "wallpapers", "*.jpg"))):
+        dst = os.path.join(wp_dir, os.path.basename(wp_src))
+        shutil.copy2(wp_src, dst)
         os.chmod(dst, 0o644)
 
     tpl_dir = mk("usr", "local", "share", "antix-touch")
@@ -350,6 +353,7 @@ try:
         f.write(LIVE_INIT_SH)
     os.chmod(live_init, 0o755)
 
+    # Validate shell syntax of generated live scripts!
     subprocess.check_call(["bash", "-n", live_sess])
     subprocess.check_call(["bash", "-n", live_init])
 
