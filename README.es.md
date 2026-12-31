@@ -7,24 +7,32 @@
   <strong>Español</strong>
 </p>
 
-# antiX Touch — ISO Live Linux Táctil para Tablets Intel Bay Trail
+# antiX Touch — Distro Live `.iso` Táctil No Oficial *(Edición bq Edison 3 Mini)*
 
+[![No Oficial](https://img.shields.io/badge/ISO%20Live%20No%20Oficial-Derivado%20Comunitario-dc2626?style=flat-square)](#aviso-importante-de-hardware)
 [![Base](https://img.shields.io/badge/Base-antiX%2026.1%20(Debian%2013%20Trixie)-0284c7?style=flat-square)](#arquitectura-de-actualizaciones)
-[![Dispositivo](https://img.shields.io/badge/Verificado-bq%20Edison%203%20Mini%20(x86__64)-22c55e?style=flat-square)](#matriz-de-hardware-verificado-bq-edison-3-mini)
+[![Específico](https://img.shields.io/badge/Versi%C3%B3n%20Espec%C3%ADfica-Solo%20bq%20Edison%203%20Mini-22c55e?style=flat-square)](#matriz-de-hardware-verificado-bq-edison-3-mini)
 [![Repo Complementario](https://img.shields.io/badge/Scripts%20Post--Instalaci%C3%B3n-bq--edison--3--mini--linux-8b5cf6?style=flat-square)](https://github.com/christiancabrero/bq-edison-3-mini-linux)
 [![Release](https://img.shields.io/badge/ISO%20Live-v26.1.1%20Descargar-0ea5e9?style=flat-square)](https://github.com/christiancabrero/antix-touch/releases)
 [![Licencia: MIT](https://img.shields.io/badge/Build%20y%20Scripts-MIT-64748b?style=flat-square)](LICENSE)
 
-> **antiX Touch** es una variante comunitaria no oficial en formato **ISO Live** basada en **antiX Linux 26.1 (Debian 13 Trixie, Linux 6.6.x + IceWM)**, diseñada para revivir tablets Intel Atom Bay Trail x86_64 ligeras (1 GB RAM / 16 GB eMMC) — comenzando por la **bq Edison 3 Mini** — con **el 100% del hardware operativo desde el primer arranque**: panel táctil Goodix, giroscopio 4 vías con bloqueo de giro, Bluetooth con audio A2DP automático, **AMBAS cámaras MIPI (frontal 2 MP `OV2680` + trasera 5 MP `OV5648`)**, app de cámara táctil, teclado flotante, GRUB nativo `800×1280` sin deformación, logo de arranque `antiX LINUX TOUCH` y actualizaciones oficiales de antiX/Debian.
->
-> ¿Ya tienes antiX o Debian instalado? Aplica los scripts directamente desde **[christiancabrero/bq-edison-3-mini-linux](https://github.com/christiancabrero/bq-edison-3-mini-linux)**.
+> **antiX Touch** es una **distribución Linux en formato `.iso` Live comunitaria y NO oficial**, basada en **antiX Linux 26.1 (Debian 13 Trixie, Linux 6.6.x + IceWM)**, preparada específicamente para la tablet **bq Edison 3 Mini** (Intel Atom Z3735F Bay Trail, UEFI 64-bit, 1 GB RAM, 16 GB eMMC). **No** es una versión oficial ni está afiliada con antiX Linux ni con Debian.
+
+> [!WARNING]
+> **Aviso Importante de Hardware (Versión específica para bq Edison 3 Mini):**
+> Esta distro `.iso` incluye scripts, tablas ACPI SSDT y módulos de kernel específicos para la **bq Edison 3 Mini** (`Goodix GT9271`, `OV2680`, `OV5648`, `RTL8723BS`). **No se ha comprobado en ningún otro dispositivo**, por lo que los paquetes/módulos de kernel y configuraciones ACPI podrían no funcionar o dar errores en otros hardwares. Se trata por tanto de una **versión específica para este modelo**.
+
+¿Ya tienes antiX o Debian instalado en tu bq Edison 3 Mini? Aplica los scripts directamente desde **[christiancabrero/bq-edison-3-mini-linux](https://github.com/christiancabrero/bq-edison-3-mini-linux)**.
 
 ---
 
-## Vista Previa del Escritorio
+## Vista Previa del Escritorio (Horizontal y Vertical)
 
-![Escritorio de antiX Touch](docs/screenshots/desktop.png)
-*Escritorio nativo 1280×800 de antiX Touch 26.1 en la bq Edison 3 Mini — tema IceWM `EdisonTouch`, fondo orientativo Neon Diamond, telemetría Conky, bloqueo de rotación, Bluetooth (`ᛒ`/`•ᛒ•`), Wi-Fi de 4 arcos y `%` de batería solo texto.*
+![Escritorio Horizontal de antiX Touch](docs/screenshots/desktop.png)
+*Modo apaisado (`1280×800`) en la bq Edison 3 Mini — tema IceWM `EdisonTouch`, fondo orientativo Neon Diamond, telemetría Conky, bloqueo de rotación, Bluetooth (`ᛒ`/`•ᛒ•`), Wi-Fi de 4 arcos y `%` de batería solo texto.*
+
+![Escritorio Vertical de antiX Touch](docs/screenshots/desktop-portrait.png)
+*Modo vertical (`800×1280`) tras el giro automático giroscópico — cambia automáticamente al fondo vertical manteniendo intactos los accesos directos, Conky y los gestos táctiles.*
 
 ---
 
@@ -52,6 +60,13 @@ Ambos pares (`2000×1250` apaisado y `1250×2000` vertical) están preinstalados
 | **Cámara trasera** | OmniVision **OV5648** (5 MP, `I2C3 @ 0x36`) | ✅ Verificado | Driver GPL-2.0 `ov5648_edison.ko` (MIPI 2 carriles, sin espejo, HD en vivo, foto y MP4) |
 | **Audio y botones** | SOF Bay Trail + ALC5640 + `gpio-keys` | ✅ Verificado | Buffering SOF estable, prioridad BT A2DP, tono suave de volumen y píldora OSD |
 | **PMIC / Batería** | X-Powers AXP288 | ✅ Verificado | `%` solo texto en barra, OSD cargador y avisos de bajo voltaje (< 15% / 3.60 V) |
+
+---
+
+## Hoja de Ruta / TO-DO
+
+- [ ] **Democratizar la ISO a más dispositivos:** Evolucionar esta edición específica hacia una arquitectura modular compatible con más tablets y equipos táctiles (añadiendo soporte para otros paneles táctiles como Goodix, Silead/GSLx680, FocalTech, Elan, Atmel, Wacom o I2C-HID, además de otros sensores y controladores).
+- [ ] **Lista y tabla de dispositivos compatibles:** Crear y mantener un directorio público de dispositivos compatibles verificados por la comunidad, cada uno con su tabla de compatibilidad de hardware, perfil de drivers y notas.
 
 ---
 
