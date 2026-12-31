@@ -7,7 +7,8 @@
   <a href="README.es.md">Español</a>
 </p>
 
-# antiX Touch — Unofficial Touch-First Live ISO *(bq Edison 3 Mini Edition)*
+# antiX Linux Touch
+## Unofficial Touch-First Live ISO *(bq Edison 3 Mini Edition)*
 
 [![Unofficial](https://img.shields.io/badge/Unofficial%20Live%20ISO-Community%20Derivative-dc2626?style=flat-square)](#important-hardware-notice)
 [![Base Distro](https://img.shields.io/badge/Base-antiX%2026.1%20(Debian%2013%20Trixie)-0284c7?style=flat-square)](#update-architecture)
